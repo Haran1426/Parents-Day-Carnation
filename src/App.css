@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  background: #fff7ef;
+  color: #3b2f2a;
+}
+
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(255, 215, 196, 0.8), transparent 36%),
+    linear-gradient(180deg, #fff8f1 0%, #ffe9df 100%);
+  transition: background 1.2s ease;
+}
+
+.page.started {
+  background:
+    radial-gradient(circle at top, rgba(255, 196, 196, 0.8), transparent 38%),
+    linear-gradient(180deg, #fff8f1 0%, #ffdcd4 100%);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 72px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sub-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: #b85c5c;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(32px, 7vw, 58px);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.start-button {
+  margin-top: 44px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #d95f5f;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(217, 95, 95, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(217, 95, 95, 0.34);
+}
+
+.carnation {
+  position: relative;
+  width: 220px;
+  height: 330px;
+  margin-top: 42px;
+  display: flex;
+  justify-content: center;
+  transform: scale(0.82);
+  opacity: 0.82;
+  transition: transform 1.1s ease, opacity 1.1s ease;
+}
+
+.carnation.blooming {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.flower {
+  position: absolute;
+  top: 20px;
+  width: 160px;
+  height: 160px;
+  transform: scale(0.25);
+  transition: transform 1.3s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+.carnation.blooming .flower {
+  transform: scale(1);
+}
+
+.petal {
+  position: absolute;
+  left: 58px;
+  top: 58px;
+  width: 46px;
+  height: 64px;
+  border-radius: 60% 60% 48% 48%;
+  background: linear-gradient(180deg, #ff9b9b, #d94545);
+  transform-origin: 22px 50px;
+  opacity: 0;
+  animation: petalOpen 0.8s ease forwards;
+}
+
+.carnation.blooming .petal {
+  opacity: 1;
+}
+
+.petal:nth-child(2n) {
+  background: linear-gradient(180deg, #ffc0c0, #ef6f6f);
+}
+
+.petal:nth-child(3n) {
+  width: 42px;
+  height: 58px;
+  background: linear-gradient(180deg, #ff7777, #c92f3b);
+}
+
+.flower-core {
+  position: absolute;
+  left: 59px;
+  top: 62px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c9343c;
+  box-shadow: inset 0 0 10px rgba(99, 19, 23, 0.28);
+}
+
+.stem {
+  position: absolute;
+  top: 155px;
+  width: 10px;
+  height: 180px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5f8c50, #32643c);
+}
+
+.leaf {
+  position: absolute;
+  top: 230px;
+  width: 72px;
+  height: 28px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(90deg, #5f9d63, #387345);
+}
+
+.leaf-left {
+  left: 50px;
+  transform: rotate(-28deg);
+}
+
+.leaf-right {
+  right: 50px;
+  transform: scaleX(-1) rotate(-28deg);
+}
+
+.message-card {
+  width: min(440px, 92vw);
+  margin-top: 34px;
+  padding: 28px 24px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(120, 58, 58, 0.14);
+  text-align: center;
+  animation: cardIn 1s ease forwards;
+}
+
+.message-card p {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.message-card strong {
+  display: block;
+  margin-top: 14px;
+  font-size: 20px;
+  color: #c84d4d;
+}
+
+.message-card span {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #85615c;
+}
+
+.petal-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.petal-rain.active {
+  opacity: 1;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -40px;
+  width: 18px;
+  height: 26px;
+  border-radius: 70% 30% 70% 30%;
+  background: rgba(239, 103, 103, 0.55);
+  animation: fall linear infinite;
+}
+
+.falling-petal:nth-child(2n) {
+  background: rgba(255, 169, 169, 0.7);
+}
+
+.falling-petal:nth-child(3n) {
+  width: 14px;
+  height: 22px;
+}
+
+@keyframes petalOpen {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 48px;
+  }
+
+  .carnation {
+    margin-top: 30px;
+    width: 190px;
+    height: 300px;
+  }
+
+  .flower {
+    width: 145px;
+    height: 145px;
+  }
+
+  .message-card {
+    margin-top: 24px;
+    padding: 24px 20px;
+  }
+
+  .message-card p {
+    font-size: 15px;
+  }
+
+  .message-card strong {
+    font-size: 18px;
+  }
+}
