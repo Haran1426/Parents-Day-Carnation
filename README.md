@@ -1,18 +1,12 @@
-# 어버이날 카네이션 모바일 전용 사이트
+# 어버이날 풍성한 빨간 카네이션
 
-순수 HTML/CSS/JS 단일 파일 버전입니다.
-모바일 화면 기준으로 제작했습니다.
+SVG로 만든 풍성한 빨간 카네이션 버전입니다.
+중앙 동그라미 없이 작은 꽃잎으로 중심을 채웠고, 바깥 꽃잎은 크게 유지했습니다.
 
-## 실행 방법
+## 실행
+index.html을 Live Server로 열면 됩니다.
 
-VS Code Live Server로 `index.html`을 열면 바로 실행됩니다.
-
-## Cloudflare Pages 설정
-
+## Cloudflare Pages
 Build command: 비워두기
 Build output directory: .
-Root directory: index.html이 있는 위치
-
-## 수정할 곳
-
-문구는 `index.html` 안에서 직접 수정하면 됩니다.
+Root directory: index.html 있는 폴더
